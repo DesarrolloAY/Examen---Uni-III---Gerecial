@@ -1,0 +1,74 @@
+.o_inv_dashboard {
+    padding: 1.25rem;
+    overflow: auto;
+    height: 100%;
+    background: var(--body-bg, #f8f9fa);
+
+    .o_inv_header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        margin-bottom: 1rem;
+    }
+
+    .o_inv_msg { padding: 2rem; text-align: center; color: #6c757d; }
+
+    // ---------- KPIs ----------
+    .o_inv_kpis {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 0.9rem;
+        margin-bottom: 1.25rem;
+    }
+    .o_inv_kpi {
+        background: #fff;
+        border-radius: 0.6rem;
+        padding: 0.9rem 1rem;
+        border-left: 6px solid #0dcaf0;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+
+        .o_inv_kpi_title { font-size: 0.85rem; text-transform: uppercase; color: #6c757d; font-weight: 600; }
+        .o_inv_kpi_value { font-size: 2.1rem; font-weight: 700; line-height: 1.2; }
+        .o_inv_kpi_suffix { font-size: 1.1rem; margin-left: 2px; }
+        .o_inv_kpi_meta { font-size: 0.8rem; font-weight: 600; }
+        .o_inv_kpi_detail { font-size: 0.78rem; color: #6c757d; }
+    }
+    .o_inv_kpi_success { border-left-color: #198754; .o_inv_kpi_value { color: #198754; } }
+    .o_inv_kpi_warning { border-left-color: #ffc107; .o_inv_kpi_value { color: #b58105; } }
+    .o_inv_kpi_danger  { border-left-color: #dc3545; .o_inv_kpi_value { color: #dc3545; } }
+    .o_inv_kpi_info    { border-left-color: #0dcaf0; .o_inv_kpi_value { color: #0a8fa8; } }
+
+    // ---------- Tarjetas ----------
+    .o_inv_grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+        gap: 1rem;
+    }
+    .o_inv_card {
+        background: #fff;
+        border-radius: 0.6rem;
+        padding: 1rem 1.1rem;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+
+        h5 { margin-bottom: 0.8rem; font-weight: 600; }
+    }
+    .o_inv_wide { grid-column: 1 / -1; }
+
+    // ---------- Barras ----------
+    .o_inv_row { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.4rem; }
+    .o_inv_label { width: 120px; font-size: 0.85rem; }
+    .o_inv_track { flex: 1; height: 14px; background: #e9ecef; border-radius: 7px; overflow: hidden; }
+    .o_inv_bar { height: 100%; border-radius: 7px; transition: width 0.4s ease; }
+    .o_inv_bar_primary { background: #0d6efd; }
+    .o_inv_bar_success { background: #198754; }
+    .o_inv_bar_warning { background: #fd7e14; }
+    .o_inv_num { min-width: 48px; text-align: right; }
+    .o_inv_pair { margin-bottom: 0.9rem; }
+    .o_inv_pair_title { font-size: 0.85rem; margin-bottom: 0.2rem; }
+    .o_inv_legend { display: flex; gap: 1.2rem; font-size: 0.8rem; margin-bottom: 0.6rem; }
+    .o_inv_dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; }
+
+    .o_inv_table { margin-bottom: 0; th { font-size: 0.8rem; text-transform: uppercase; color: #6c757d; } }
+}

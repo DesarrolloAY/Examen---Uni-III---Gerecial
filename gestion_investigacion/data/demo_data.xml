@@ -1,0 +1,321 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Datos FICTICIOS de demostración (caso académico). Se cargan solo al crear la base con datos de demostración (with-demo).
+     AJUSTAR si Persona 3 usa otros nombres/valores en hito.py o publicacion.py:
+       - hito:        name, proyecto_id, fecha_planificada, fecha_real, cumplido
+       - publicacion: name, proyecto_id, autor_ids, estado ('publicado'), fecha, doi,
+                      indexada, cuartil ('q1'..'q4')  -->
+<odoo>
+
+    <!-- ===================== INVESTIGADORES ===================== -->
+    <record id="demo_inv_1" model="investigacion.investigador">
+        <field name="name">Dr. Percy Quispe Huamán</field>
+        <field name="dni">23456781</field>
+        <field name="grado_academico">doctor</field>
+        <field name="facultad">fia</field>
+        <field name="registro_renacyt">P0012345</field>
+        <field name="correo">pquispe@uandina.edu.pe</field>
+    </record>
+    <record id="demo_inv_2" model="investigacion.investigador">
+        <field name="name">Mg. Rosa Mamani Condori</field>
+        <field name="dni">40123456</field>
+        <field name="grado_academico">magister</field>
+        <field name="facultad">fcs</field>
+        <field name="registro_renacyt">P0023456</field>
+        <field name="correo">rmamani@uandina.edu.pe</field>
+    </record>
+    <record id="demo_inv_3" model="investigacion.investigador">
+        <field name="name">Dr. Wilber Ccama Salas</field>
+        <field name="dni">24567890</field>
+        <field name="grado_academico">doctor</field>
+        <field name="facultad">fceac</field>
+        <field name="registro_renacyt">P0034567</field>
+        <field name="correo">wccama@uandina.edu.pe</field>
+    </record>
+    <record id="demo_inv_4" model="investigacion.investigador">
+        <field name="name">Mg. Lucía Huallpa Támara</field>
+        <field name="dni">41234567</field>
+        <field name="grado_academico">magister</field>
+        <field name="facultad">fch</field>
+        <field name="correo">lhuallpa@uandina.edu.pe</field>
+    </record>
+    <record id="demo_inv_5" model="investigacion.investigador">
+        <field name="name">Dr. Edwin Sullca Álvarez</field>
+        <field name="dni">25678901</field>
+        <field name="grado_academico">doctor</field>
+        <field name="facultad">posgrado</field>
+        <field name="registro_renacyt">P0045678</field>
+        <field name="correo">esullca@uandina.edu.pe</field>
+    </record>
+    <record id="demo_inv_6" model="investigacion.investigador">
+        <field name="name">Bach. Diana Ttito Puma</field>
+        <field name="dni">72345678</field>
+        <field name="grado_academico">bachiller</field>
+        <field name="facultad">fdcp</field>
+        <field name="correo">dttito@uandina.edu.pe</field>
+    </record>
+
+    <!-- ======================= PROYECTOS ======================= -->
+    <!-- 1. En ejecución, buen ritmo -->
+    <record id="demo_proy_1" model="investigacion.proyecto">
+        <field name="codigo">PI-2026-001</field>
+        <field name="name">Monitoreo de la calidad del agua en la cuenca del Huatanay</field>
+        <field name="linea_investigacion">ambiente</field>
+        <field name="categoria_concurso">docentes</field>
+        <field name="fuente_financiamiento">vrin</field>
+        <field name="sede">central</field>
+        <field name="investigador_principal_id" ref="demo_inv_1"/>
+        <field name="equipo_ids" eval="[(6, 0, [ref('demo_inv_4'), ref('demo_inv_6')])]"/>
+        <field name="fecha_inicio" eval="(DateTime.today() + relativedelta(months=-6)).strftime('%Y-%m-%d')"/>
+        <field name="fecha_fin" eval="(DateTime.today() + relativedelta(months=6)).strftime('%Y-%m-%d')"/>
+        <field name="presupuesto">45000</field>
+        <field name="gasto">18000</field>
+        <field name="state">en_ejecucion</field>
+    </record>
+    <!-- 2. En ejecución, con hito vencido (alerta roja) -->
+    <record id="demo_proy_2" model="investigacion.proyecto">
+        <field name="codigo">PI-2026-002</field>
+        <field name="name">Patrones de salud mental en estudiantes universitarios del Cusco</field>
+        <field name="linea_investigacion">salud</field>
+        <field name="categoria_concurso">centros</field>
+        <field name="fuente_financiamiento">vrin</field>
+        <field name="sede">central</field>
+        <field name="investigador_principal_id" ref="demo_inv_2"/>
+        <field name="equipo_ids" eval="[(6, 0, [ref('demo_inv_4')])]"/>
+        <field name="fecha_inicio" eval="(DateTime.today() + relativedelta(months=-8)).strftime('%Y-%m-%d')"/>
+        <field name="fecha_fin" eval="(DateTime.today() + relativedelta(months=4)).strftime('%Y-%m-%d')"/>
+        <field name="presupuesto">60000</field>
+        <field name="gasto">41000</field>
+        <field name="state">en_ejecucion</field>
+    </record>
+    <!-- 3. Aprobado (listo para pasar a ejecución en la demo) -->
+    <record id="demo_proy_3" model="investigacion.proyecto">
+        <field name="codigo">PI-2026-003</field>
+        <field name="name">Gestión de riesgos financieros en cooperativas rurales de Anta</field>
+        <field name="linea_investigacion">economia</field>
+        <field name="categoria_concurso">circulos</field>
+        <field name="fuente_financiamiento">uac</field>
+        <field name="sede">sicuani</field>
+        <field name="investigador_principal_id" ref="demo_inv_3"/>
+        <field name="fecha_inicio" eval="(DateTime.today() + relativedelta(days=15)).strftime('%Y-%m-%d')"/>
+        <field name="fecha_fin" eval="(DateTime.today() + relativedelta(months=10)).strftime('%Y-%m-%d')"/>
+        <field name="presupuesto">30000</field>
+        <field name="gasto">0</field>
+        <field name="state">aprobado</field>
+    </record>
+    <!-- 4. En evaluación -->
+    <record id="demo_proy_4" model="investigacion.proyecto">
+        <field name="codigo">PI-2026-004</field>
+        <field name="name">Resiliencia sísmica de viviendas de adobe en San Jerónimo</field>
+        <field name="linea_investigacion">ingenieria</field>
+        <field name="categoria_concurso">docentes</field>
+        <field name="fuente_financiamiento">vrin</field>
+        <field name="sede">central</field>
+        <field name="investigador_principal_id" ref="demo_inv_1"/>
+        <field name="fecha_inicio" eval="(DateTime.today() + relativedelta(months=1)).strftime('%Y-%m-%d')"/>
+        <field name="fecha_fin" eval="(DateTime.today() + relativedelta(months=13)).strftime('%Y-%m-%d')"/>
+        <field name="presupuesto">25000</field>
+        <field name="gasto">0</field>
+        <field name="state">evaluacion</field>
+    </record>
+    <!-- 5. Rechazado -->
+    <record id="demo_proy_5" model="investigacion.proyecto">
+        <field name="codigo">PI-2026-005</field>
+        <field name="name">Uso de redes sociales y rendimiento escolar en Quillabamba</field>
+        <field name="linea_investigacion">educacion</field>
+        <field name="categoria_concurso">tesis_pre</field>
+        <field name="fuente_financiamiento">vrin</field>
+        <field name="sede">quillabamba</field>
+        <field name="investigador_principal_id" ref="demo_inv_6"/>
+        <field name="fecha_inicio" eval="(DateTime.today() + relativedelta(months=-1)).strftime('%Y-%m-%d')"/>
+        <field name="fecha_fin" eval="(DateTime.today() + relativedelta(months=8)).strftime('%Y-%m-%d')"/>
+        <field name="presupuesto">12000</field>
+        <field name="gasto">0</field>
+        <field name="state">rechazado</field>
+    </record>
+    <!-- 6. Finalizado (con publicaciones) -->
+    <record id="demo_proy_6" model="investigacion.proyecto">
+        <field name="codigo">PI-2025-010</field>
+        <field name="name">Iconografía andina en la arquitectura colonial del Cusco</field>
+        <field name="linea_investigacion">patrimonio</field>
+        <field name="categoria_concurso">tesis_pos</field>
+        <field name="fuente_financiamiento">externa</field>
+        <field name="sede">posgrado</field>
+        <field name="investigador_principal_id" ref="demo_inv_5"/>
+        <field name="equipo_ids" eval="[(6, 0, [ref('demo_inv_3')])]"/>
+        <field name="fecha_inicio" eval="(DateTime.today() + relativedelta(months=-18)).strftime('%Y-%m-%d')"/>
+        <field name="fecha_fin" eval="(DateTime.today() + relativedelta(months=-2)).strftime('%Y-%m-%d')"/>
+        <field name="presupuesto">38000</field>
+        <field name="gasto">39500</field>
+        <field name="state">finalizado</field>
+    </record>
+    <!-- 7. Propuesta nueva SIN hitos: sirve para demostrar el bloqueo -->
+    <record id="demo_proy_7" model="investigacion.proyecto">
+        <field name="codigo">PI-2026-006</field>
+        <field name="name">Biodiversidad de anfibios altoandinos en Ausangate</field>
+        <field name="linea_investigacion">ambiente</field>
+        <field name="categoria_concurso">docentes</field>
+        <field name="fuente_financiamiento">vrin</field>
+        <field name="sede">central</field>
+        <field name="investigador_principal_id" ref="demo_inv_2"/>
+        <field name="fecha_inicio" eval="(DateTime.today() + relativedelta(months=2)).strftime('%Y-%m-%d')"/>
+        <field name="fecha_fin" eval="(DateTime.today() + relativedelta(months=14)).strftime('%Y-%m-%d')"/>
+        <field name="presupuesto">28000</field>
+        <field name="gasto">0</field>
+        <field name="state">propuesta</field>
+    </record>
+
+    <!-- ========================== HITOS ========================== -->
+    <!-- Proyecto 1: 3 cumplidos a tiempo + 1 pendiente a futuro -->
+    <record id="demo_hito_1_1" model="investigacion.hito">
+        <field name="name">Diseño de muestreo</field>
+        <field name="proyecto_id" ref="demo_proy_1"/>
+        <field name="fecha_planificada" eval="(DateTime.today() + relativedelta(months=-5)).strftime('%Y-%m-%d')"/>
+        <field name="fecha_real" eval="(DateTime.today() + relativedelta(months=-5, days=-2)).strftime('%Y-%m-%d')"/>
+        <field name="cumplido" eval="True"/>
+    </record>
+    <record id="demo_hito_1_2" model="investigacion.hito">
+        <field name="name">Primera campaña de campo</field>
+        <field name="proyecto_id" ref="demo_proy_1"/>
+        <field name="fecha_planificada" eval="(DateTime.today() + relativedelta(months=-3)).strftime('%Y-%m-%d')"/>
+        <field name="fecha_real" eval="(DateTime.today() + relativedelta(months=-3)).strftime('%Y-%m-%d')"/>
+        <field name="cumplido" eval="True"/>
+    </record>
+    <record id="demo_hito_1_3" model="investigacion.hito">
+        <field name="name">Análisis de laboratorio</field>
+        <field name="proyecto_id" ref="demo_proy_1"/>
+        <field name="fecha_planificada" eval="(DateTime.today() + relativedelta(months=-1)).strftime('%Y-%m-%d')"/>
+        <field name="fecha_real" eval="(DateTime.today() + relativedelta(months=-1, days=-5)).strftime('%Y-%m-%d')"/>
+        <field name="cumplido" eval="True"/>
+    </record>
+    <record id="demo_hito_1_4" model="investigacion.hito">
+        <field name="name">Informe final</field>
+        <field name="proyecto_id" ref="demo_proy_1"/>
+        <field name="fecha_planificada" eval="(DateTime.today() + relativedelta(months=5)).strftime('%Y-%m-%d')"/>
+        <field name="cumplido" eval="False"/>
+    </record>
+
+    <!-- Proyecto 2: 1 a tiempo, 1 tarde, 1 VENCIDO, 1 futuro -->
+    <record id="demo_hito_2_1" model="investigacion.hito">
+        <field name="name">Validación de instrumentos</field>
+        <field name="proyecto_id" ref="demo_proy_2"/>
+        <field name="fecha_planificada" eval="(DateTime.today() + relativedelta(months=-6)).strftime('%Y-%m-%d')"/>
+        <field name="fecha_real" eval="(DateTime.today() + relativedelta(months=-6)).strftime('%Y-%m-%d')"/>
+        <field name="cumplido" eval="True"/>
+    </record>
+    <record id="demo_hito_2_2" model="investigacion.hito">
+        <field name="name">Aplicación de encuestas</field>
+        <field name="proyecto_id" ref="demo_proy_2"/>
+        <field name="fecha_planificada" eval="(DateTime.today() + relativedelta(months=-4)).strftime('%Y-%m-%d')"/>
+        <field name="fecha_real" eval="(DateTime.today() + relativedelta(months=-3, days=-15)).strftime('%Y-%m-%d')"/>
+        <field name="cumplido" eval="True"/>
+    </record>
+    <record id="demo_hito_2_3" model="investigacion.hito">
+        <field name="name">Procesamiento estadístico</field>
+        <field name="proyecto_id" ref="demo_proy_2"/>
+        <field name="fecha_planificada" eval="(DateTime.today() + relativedelta(days=-20)).strftime('%Y-%m-%d')"/>
+        <field name="cumplido" eval="False"/>
+    </record>
+    <record id="demo_hito_2_4" model="investigacion.hito">
+        <field name="name">Redacción del artículo</field>
+        <field name="proyecto_id" ref="demo_proy_2"/>
+        <field name="fecha_planificada" eval="(DateTime.today() + relativedelta(months=3)).strftime('%Y-%m-%d')"/>
+        <field name="cumplido" eval="False"/>
+    </record>
+
+    <!-- Proyecto 3 (aprobado) -->
+    <record id="demo_hito_3_1" model="investigacion.hito">
+        <field name="name">Revisión de literatura</field>
+        <field name="proyecto_id" ref="demo_proy_3"/>
+        <field name="fecha_planificada" eval="(DateTime.today() + relativedelta(months=2)).strftime('%Y-%m-%d')"/>
+        <field name="cumplido" eval="False"/>
+    </record>
+    <record id="demo_hito_3_2" model="investigacion.hito">
+        <field name="name">Trabajo de campo en Anta</field>
+        <field name="proyecto_id" ref="demo_proy_3"/>
+        <field name="fecha_planificada" eval="(DateTime.today() + relativedelta(months=6)).strftime('%Y-%m-%d')"/>
+        <field name="cumplido" eval="False"/>
+    </record>
+
+    <!-- Proyecto 4 (evaluación) -->
+    <record id="demo_hito_4_1" model="investigacion.hito">
+        <field name="name">Ensayos de laboratorio</field>
+        <field name="proyecto_id" ref="demo_proy_4"/>
+        <field name="fecha_planificada" eval="(DateTime.today() + relativedelta(months=5)).strftime('%Y-%m-%d')"/>
+        <field name="cumplido" eval="False"/>
+    </record>
+
+    <!-- Proyecto 6 (finalizado): todos cumplidos -->
+    <record id="demo_hito_6_1" model="investigacion.hito">
+        <field name="name">Catalogación de fuentes</field>
+        <field name="proyecto_id" ref="demo_proy_6"/>
+        <field name="fecha_planificada" eval="(DateTime.today() + relativedelta(months=-14)).strftime('%Y-%m-%d')"/>
+        <field name="fecha_real" eval="(DateTime.today() + relativedelta(months=-14)).strftime('%Y-%m-%d')"/>
+        <field name="cumplido" eval="True"/>
+    </record>
+    <record id="demo_hito_6_2" model="investigacion.hito">
+        <field name="name">Análisis iconográfico</field>
+        <field name="proyecto_id" ref="demo_proy_6"/>
+        <field name="fecha_planificada" eval="(DateTime.today() + relativedelta(months=-8)).strftime('%Y-%m-%d')"/>
+        <field name="fecha_real" eval="(DateTime.today() + relativedelta(months=-8, days=-3)).strftime('%Y-%m-%d')"/>
+        <field name="cumplido" eval="True"/>
+    </record>
+    <record id="demo_hito_6_3" model="investigacion.hito">
+        <field name="name">Tesis sustentada</field>
+        <field name="proyecto_id" ref="demo_proy_6"/>
+        <field name="fecha_planificada" eval="(DateTime.today() + relativedelta(months=-3)).strftime('%Y-%m-%d')"/>
+        <field name="fecha_real" eval="(DateTime.today() + relativedelta(months=-2, days=-20)).strftime('%Y-%m-%d')"/>
+        <field name="cumplido" eval="True"/>
+    </record>
+
+    <!-- ===================== PUBLICACIONES ===================== -->
+    <record id="demo_pub_1" model="investigacion.publicacion">
+        <field name="name">Colonial iconography and Andean cosmology in Cusco churches</field>
+        <field name="proyecto_id" ref="demo_proy_6"/>
+        <field name="autor_ids" eval="[(6, 0, [ref('demo_inv_5'), ref('demo_inv_3')])]"/>
+        <field name="estado">publicado</field>
+        <field name="fecha" eval="(DateTime.today() + relativedelta(days=-60)).strftime('%Y-%m-%d')"/>
+        <field name="doi">10.1016/j.culher.2026.001</field>
+        <field name="indexada" eval="True"/>
+        <field name="cuartil">q1</field>
+    </record>
+    <record id="demo_pub_2" model="investigacion.publicacion">
+        <field name="name">Arte virreinal y memoria colectiva en los Andes del sur</field>
+        <field name="proyecto_id" ref="demo_proy_6"/>
+        <field name="autor_ids" eval="[(6, 0, [ref('demo_inv_5')])]"/>
+        <field name="estado">publicado</field>
+        <field name="fecha" eval="(DateTime.today() + relativedelta(days=-40)).strftime('%Y-%m-%d')"/>
+        <field name="doi">10.4067/s0718-2026.002</field>
+        <field name="indexada" eval="True"/>
+        <field name="cuartil">q2</field>
+    </record>
+    <record id="demo_pub_3" model="investigacion.publicacion">
+        <field name="name">Water quality indicators in the Huatanay river basin</field>
+        <field name="proyecto_id" ref="demo_proy_1"/>
+        <field name="autor_ids" eval="[(6, 0, [ref('demo_inv_1'), ref('demo_inv_4')])]"/>
+        <field name="estado">publicado</field>
+        <field name="fecha" eval="(DateTime.today() + relativedelta(days=-25)).strftime('%Y-%m-%d')"/>
+        <field name="doi">10.3390/w2026003</field>
+        <field name="indexada" eval="True"/>
+        <field name="cuartil">q3</field>
+    </record>
+    <record id="demo_pub_4" model="investigacion.publicacion">
+        <field name="name">Estrés académico en universitarios cusqueños: estudio preliminar</field>
+        <field name="proyecto_id" ref="demo_proy_2"/>
+        <field name="autor_ids" eval="[(6, 0, [ref('demo_inv_2')])]"/>
+        <field name="estado">publicado</field>
+        <field name="fecha" eval="(DateTime.today() + relativedelta(days=-15)).strftime('%Y-%m-%d')"/>
+        <field name="doi">10.5281/zenodo.2026004</field>
+        <field name="indexada" eval="True"/>
+        <field name="cuartil">q4</field>
+    </record>
+    <record id="demo_pub_5" model="investigacion.publicacion">
+        <field name="name">Memoria del I Encuentro de Investigación Andina (ponencia)</field>
+        <field name="proyecto_id" ref="demo_proy_1"/>
+        <field name="autor_ids" eval="[(6, 0, [ref('demo_inv_1')])]"/>
+        <field name="estado">publicado</field>
+        <field name="fecha" eval="(DateTime.today() + relativedelta(days=-10)).strftime('%Y-%m-%d')"/>
+        <field name="doi">10.5555/uac.2026.005</field>
+        <field name="indexada" eval="False"/>
+    </record>
+
+</odoo>

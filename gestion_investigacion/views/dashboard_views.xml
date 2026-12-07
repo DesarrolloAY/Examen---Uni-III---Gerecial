@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_investigacion_dashboard" model="ir.actions.client">
+        <field name="name">Dashboard de Investigación</field>
+        <field name="tag">gestion_investigacion.dashboard</field>
+    </record>
+
+    <!-- Va antes que los demás submenús (sequence 5). Cargar DESPUÉS de views/menus.xml. -->
+    <menuitem id="menu_gestion_investigacion_dashboard" name="Dashboard"
+              parent="menu_gestion_investigacion_root"
+              action="action_investigacion_dashboard" sequence="5"/>
+</odoo>

@@ -15,8 +15,17 @@
         'views/investigador_views.xml',
         'views/menus.xml',
         'views/proyecto_views.xml',
+        'views/dashboard_views.xml',
     ],
     'installable': True,
     'application': True,
     'license': 'LGPL-3',
+    'demo': ['data/demo_data.xml'],
+    'assets': {
+        'web.assets_backend': [
+            'gestion_investigacion/static/src/dashboard/dashboard.js',
+            'gestion_investigacion/static/src/dashboard/dashboard.xml',
+            'gestion_investigacion/static/src/dashboard/dashboard.scss',
+        ],
+    },
 }
