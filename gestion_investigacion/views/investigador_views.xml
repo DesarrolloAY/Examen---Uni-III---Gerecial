@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Vista de lista -->
+    <record id="view_investigacion_investigador_list" model="ir.ui.view">
+        <field name="name">investigacion.investigador.list</field>
+        <field name="model">investigacion.investigador</field>
+        <field name="arch" type="xml">
+            <list string="Investigadores">
+                <field name="dni"/>
+                <field name="name"/>
+                <field name="grado_academico"/>
+                <field name="facultad"/>
+                <field name="registro_renacyt"/>
+                <field name="es_renacyt" widget="boolean_toggle" readonly="1"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Vista de formulario (Ficha del investigador) -->
+    <record id="view_investigacion_investigador_form" model="ir.ui.view">
+        <field name="name">investigacion.investigador.form</field>
+        <field name="model">investigacion.investigador</field>
+        <field name="arch" type="xml">
+            <form string="Ficha del Investigador">
+                <sheet>
+                    <widget name="web_ribbon" title="RENACYT" bg_color="text-bg-success"
+                            invisible="not es_renacyt"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name" placeholder="Apellidos y nombres completos"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Identificación y Grado">
+                            <field name="dni" placeholder="8 dígitos"/>
+                            <field name="grado_academico"/>
+                            <field name="correo" widget="email"/>
+                        </group>
+                        <group string="Adscripción Institucional">
+                            <field name="facultad"/>
+                            <field name="registro_renacyt" placeholder="Ej. P0012345"/>
+                            <field name="es_renacyt" readonly="1"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Proyectos" name="page_proyectos">
+                            <p class="text-muted">
+                                Sección preparada para visualizar los proyectos como investigador principal y como miembro de equipo tras la integración del modelo de Proyectos.
+                            </p>
+                            <!-- Se descomenta al integrar Persona 2:
+                            <group string="Como Investigador Principal">
+                                <field name="proyecto_principal_ids" nolabel="1" readonly="1"/>
+                            </group>
+                            <group string="Como Miembro de Equipo">
+                                <field name="proyecto_equipo_ids" nolabel="1" readonly="1"/>
+                            </group>
+                            -->
+                        </page>
+                        <page string="Publicaciones" name="page_publicaciones">
+                            <p class="text-muted">
+                                Sección preparada para visualizar las publicaciones científicas asociadas tras la integración del modelo de Publicaciones.
+                            </p>
+                            <!-- Se descomenta al integrar Persona 3:
+                            <field name="publicacion_ids" nolabel="1" readonly="1"/>
+                            -->
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- Vista de búsqueda y filtros -->
+    <record id="view_investigacion_investigador_search" model="ir.ui.view">
+        <field name="name">investigacion.investigador.search</field>
+        <field name="model">investigacion.investigador</field>
+        <field name="arch" type="xml">
+            <search string="Buscar Investigadores">
+                <field name="name"/>
+                <field name="dni"/>
+                <field name="registro_renacyt"/>
+                <filter string="Solo RENACYT" name="filter_renacyt" domain="[('es_renacyt', '=', True)]"/>
+                <separator/>
+                <group>
+                    <filter string="Facultad" name="group_facultad" context="{'group_by': 'facultad'}"/>
+                    <filter string="Grado académico" name="group_grado" context="{'group_by': 'grado_academico'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Acción de ventana -->
+    <record id="action_investigacion_investigador" model="ir.actions.act_window">
+        <field name="name">Investigadores</field>
+        <field name="res_model">investigacion.investigador</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_investigacion_investigador_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Registre el primer investigador del VRIN - UAC
+            </p>
+        </field>
+    </record>
+</odoo>

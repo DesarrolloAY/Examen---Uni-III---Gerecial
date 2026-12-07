@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Menú raíz de la aplicación VRIN -->
+    <menuitem id="menu_gestion_investigacion_root"
+              name="Investigación VRIN"
+              sequence="10"/>
+
+    <!-- Menú de Investigadores -->
+    <menuitem id="menu_gestion_investigacion_investigadores"
+              name="Investigadores"
+              parent="menu_gestion_investigacion_root"
+              action="action_investigacion_investigador"
+              sequence="20"/>
+</odoo>
