@@ -1,11 +1,11 @@
 {
-    'name': 'GestiÃ³n de InvestigaciÃ³n - VRIN UAC',
+    'name': 'Gestion de Investigacion - VRIN UAC',
     'version': '20.0.1.0.0',
-    'summary': 'Control de proyectos de investigaciÃ³n, investigadores, hitos y publicaciones del VRIN',
+    'summary': 'Control de proyectos de investigación, investigadores, hitos y publicaciones del VRIN',
     'description': """
-        MÃ³dulo desarrollado para el Vicerrectorado de InvestigaciÃ³n (VRIN)
+        Módulo desarrollado para el Vicerrectorado de Investigación (VRIN)
         de la Universidad Andina del Cusco. Permite centralizar investigadores,
-        proyectos financiados, cumplimiento de hitos, publicaciones cientÃ­ficas y KPIs.
+        proyectos financiados, cumplimiento de hitos, publicaciones cienti�ficas y KPIs.
     """,
     'author': 'Equipo Proyecto 3 - EPIS UAC- Elvis-Arely-Gandi-Kiara',
     'category': 'Education',
