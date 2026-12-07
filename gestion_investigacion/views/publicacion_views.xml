@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_investigacion_publicacion_list" model="ir.ui.view">
+        <field name="name">investigacion.publicacion.list</field>
+        <field name="model">investigacion.publicacion</field>
+        <field name="arch" type="xml">
+            <list string="Publicaciones">
+                <field name="name"/>
+                <field name="proyecto_id"/>
+                <field name="tipo"/>
+                <field name="estado" widget="badge"
+                       decoration-success="estado == 'publicado'"
+                       decoration-info="estado in ('enviado', 'aceptado')"/>
+                <field name="fecha"/>
+                <field name="doi"/>
+                <field name="indexada"/>
+                <field name="cuartil"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_investigacion_publicacion_form" model="ir.ui.view">
+        <field name="name">investigacion.publicacion.form</field>
+        <field name="model">investigacion.publicacion</field>
+        <field name="arch" type="xml">
+            <form string="Publicación">
+                <header>
+                    <field name="estado" widget="statusbar" options="{'clickable': '1'}"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="Título de la publicación"/></h1>
+                    </div>
+                    <group>
+                        <group string="Datos generales">
+                            <field name="proyecto_id"/>
+                            <field name="tipo"/>
+                            <field name="revista"/>
+                            <field name="fecha"/>
+                        </group>
+                        <group string="Indexación">
+                            <field name="doi" placeholder="10.xxxx/..."/>
+                            <field name="indexada" invisible="tipo != 'articulo'"/>
+                            <field name="cuartil" invisible="not indexada or tipo != 'articulo'"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Autores" name="autores">
+                            <field name="autor_ids">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="dni"/>
+                                    <field name="facultad"/>
+                                    <field name="registro_renacyt"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_investigacion_publicacion_search" model="ir.ui.view">
+        <field name="name">investigacion.publicacion.search</field>
+        <field name="model">investigacion.publicacion</field>
+        <field name="arch" type="xml">
+            <search string="Publicaciones">
+                <field name="name"/>
+                <field name="doi"/>
+                <field name="proyecto_id"/>
+                <filter name="f_publicadas" string="Publicadas" domain="[('estado', '=', 'publicado')]"/>
+                <filter name="f_indexadas" string="Indexadas" domain="[('indexada', '=', True)]"/>
+                <filter name="f_q1q2" string="Q1-Q2" domain="[('cuartil', 'in', ('q1', 'q2'))]"/>
+                <group>
+                    <filter name="g_anio" string="Año" context="{'group_by': 'anio'}"/>
+                    <filter name="g_cuartil" string="Cuartil" context="{'group_by': 'cuartil'}"/>
+                    <filter name="g_proyecto" string="Proyecto" context="{'group_by': 'proyecto_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_investigacion_publicacion_graph" model="ir.ui.view">
+        <field name="name">investigacion.publicacion.graph</field>
+        <field name="model">investigacion.publicacion</field>
+        <field name="arch" type="xml">
+            <graph string="Publicaciones por año y cuartil" type="bar" stacked="1">
+                <field name="anio"/>
+                <field name="cuartil"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_investigacion_publicacion_pivot" model="ir.ui.view">
+        <field name="name">investigacion.publicacion.pivot</field>
+        <field name="model">investigacion.publicacion</field>
+        <field name="arch" type="xml">
+            <pivot string="Año × Cuartil">
+                <field name="anio" type="row"/>
+                <field name="cuartil" type="col"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="action_investigacion_publicacion" model="ir.actions.act_window">
+        <field name="name">Publicaciones</field>
+        <field name="res_model">investigacion.publicacion</field>
+        <field name="view_mode">list,form,graph,pivot</field>
+        <field name="search_view_id" ref="view_investigacion_publicacion_search"/>
+    </record>
+
+    <menuitem id="menu_gestion_investigacion_publicaciones" name="Publicaciones"
+              parent="menu_gestion_investigacion_root"
+              action="action_investigacion_publicacion" sequence="40"/>
+</odoo>

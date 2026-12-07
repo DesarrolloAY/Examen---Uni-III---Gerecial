@@ -312,6 +312,7 @@
         <field name="name">Memoria del I Encuentro de Investigación Andina (ponencia)</field>
         <field name="proyecto_id" ref="demo_proy_1"/>
         <field name="autor_ids" eval="[(6, 0, [ref('demo_inv_1')])]"/>
+        <field name="tipo">ponencia</field>
         <field name="estado">publicado</field>
         <field name="fecha" eval="(DateTime.today() + relativedelta(days=-10)).strftime('%Y-%m-%d')"/>
         <field name="doi">10.5555/uac.2026.005</field>

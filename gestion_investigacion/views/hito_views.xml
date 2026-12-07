@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_investigacion_hito_list" model="ir.ui.view">
+        <field name="name">investigacion.hito.list</field>
+        <field name="model">investigacion.hito</field>
+        <field name="arch" type="xml">
+            <list string="Hitos" decoration-danger="vencido" decoration-success="estado_cumplimiento == 'a_tiempo'"
+                  decoration-warning="estado_cumplimiento == 'tarde'">
+                <field name="proyecto_id"/>
+                <field name="name"/>
+                <field name="fecha_planificada"/>
+                <field name="fecha_real"/>
+                <field name="cumplido" widget="boolean_toggle" readonly="1"/>
+                <field name="vencido" column_invisible="1"/>
+                <field name="dias_atraso" optional="show"/>
+                <field name="estado_cumplimiento" widget="badge"
+                       decoration-danger="estado_cumplimiento == 'vencido'"
+                       decoration-success="estado_cumplimiento == 'a_tiempo'"
+                       decoration-warning="estado_cumplimiento == 'tarde'"
+                       decoration-info="estado_cumplimiento == 'pendiente'"/>
+                <button name="action_cumplido_hoy" type="object" string="Cumplido hoy"
+                        icon="fa-check" invisible="cumplido"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_investigacion_hito_form" model="ir.ui.view">
+        <field name="name">investigacion.hito.form</field>
+        <field name="model">investigacion.hito</field>
+        <field name="arch" type="xml">
+            <form string="Hito">
+                <header>
+                    <button name="action_cumplido_hoy" type="object" string="Cumplido hoy"
+                            class="btn-primary" invisible="cumplido"/>
+                    <field name="estado_cumplimiento" widget="statusbar"
+                           statusbar_visible="pendiente,a_tiempo"/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="Vencido" bg_color="text-bg-danger"
+                            invisible="not vencido"/>
+                    <field name="vencido" invisible="1"/>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="proyecto_id"/>
+                            <field name="investigador_id"/>
+                        </group>
+                        <group>
+                            <field name="fecha_planificada"/>
+                            <field name="cumplido"/>
+                            <field name="fecha_real" invisible="not cumplido"/>
+                            <field name="dias_atraso"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_investigacion_hito_search" model="ir.ui.view">
+        <field name="name">investigacion.hito.search</field>
+        <field name="model">investigacion.hito</field>
+        <field name="arch" type="xml">
+            <search string="Hitos">
+                <field name="name"/>
+                <field name="proyecto_id"/>
+                <filter name="f_pendientes" string="Pendientes" domain="[('cumplido', '=', False)]"/>
+                <filter name="f_vencidos" string="Vencidos"
+                        domain="[('cumplido', '=', False), ('fecha_planificada', '&lt;', context_today().strftime('%Y-%m-%d'))]"/>
+                <filter name="f_cumplidos" string="Cumplidos" domain="[('cumplido', '=', True)]"/>
+                <group>
+                    <filter name="g_proyecto" string="Proyecto" context="{'group_by': 'proyecto_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_investigacion_hito" model="ir.actions.act_window">
+        <field name="name">Hitos</field>
+        <field name="res_model">investigacion.hito</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_investigacion_hito_search"/>
+    </record>
+
+    <menuitem id="menu_gestion_investigacion_hitos" name="Hitos"
+              parent="menu_gestion_investigacion_root"
+              action="action_investigacion_hito" sequence="35"/>
+</odoo>

@@ -15,6 +15,8 @@
         'views/investigador_views.xml',
         'views/menus.xml',
         'views/proyecto_views.xml',
+        'views/hito_views.xml',
+        'views/publicacion_views.xml',
         'views/dashboard_views.xml',
     ],
     'installable': True,

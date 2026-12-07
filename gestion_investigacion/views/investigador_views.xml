@@ -46,25 +46,17 @@
 
                     <notebook>
                         <page string="Proyectos" name="page_proyectos">
-                            <p class="text-muted">
-                                Sección preparada para visualizar los proyectos como investigador principal y como miembro de equipo tras la integración del modelo de Proyectos.
-                            </p>
-                            <!-- Se descomenta al integrar Persona 2:
+                            
                             <group string="Como Investigador Principal">
                                 <field name="proyecto_principal_ids" nolabel="1" readonly="1"/>
                             </group>
                             <group string="Como Miembro de Equipo">
                                 <field name="proyecto_equipo_ids" nolabel="1" readonly="1"/>
                             </group>
-                            -->
                         </page>
                         <page string="Publicaciones" name="page_publicaciones">
-                            <p class="text-muted">
-                                Sección preparada para visualizar las publicaciones científicas asociadas tras la integración del modelo de Publicaciones.
-                            </p>
-                            <!-- Se descomenta al integrar Persona 3:
+                            
                             <field name="publicacion_ids" nolabel="1" readonly="1"/>
-                            -->
                         </page>
                     </notebook>
                 </sheet>

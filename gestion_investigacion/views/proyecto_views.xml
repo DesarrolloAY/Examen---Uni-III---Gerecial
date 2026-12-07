@@ -137,10 +137,30 @@
                             </field>
                         </page>
                         <page string="Hitos" name="hitos">
-                            <field name="hito_ids"/>
+                            <field name="hito_ids">
+                                <list editable="bottom" decoration-danger="vencido">
+                                    <field name="name"/>
+                                    <field name="fecha_planificada"/>
+                                    <field name="fecha_real" readonly="1"/>
+                                    <field name="cumplido" readonly="1"/>
+                                    <field name="vencido" column_invisible="1"/>
+                                    <field name="estado_cumplimiento" widget="badge" readonly="1"/>
+                                    <button name="action_cumplido_hoy" type="object" string="Cumplido hoy"
+                                            icon="fa-check" invisible="cumplido or not id"/>
+                                </list>
+                            </field>
                         </page>
                         <page string="Publicaciones" name="publicaciones">
-                            <field name="publicacion_ids"/>
+                            <field name="publicacion_ids" context="{'default_proyecto_id': id}">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="tipo"/>
+                                    <field name="estado"/>
+                                    <field name="fecha"/>
+                                    <field name="doi"/>
+                                    <field name="cuartil"/>
+                                </list>
+                            </field>
                         </page>
                     </notebook>
                 </sheet>

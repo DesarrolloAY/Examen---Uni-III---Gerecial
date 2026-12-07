@@ -66,25 +66,25 @@ class Investigador(models.Model):
     )
 
     # Relaciones inversas preparadas para activar al fusionar Persona 2 y Persona 3:
-    # proyecto_principal_ids = fields.One2many(
-    #     'investigacion.proyecto',
-    #     'investigador_principal_id',
-    #     string='Proyectos como investigador principal',
-    # )
-    # proyecto_equipo_ids = fields.Many2many(
-    #     'investigacion.proyecto',
-    #     'investigacion_proyecto_investigador_rel',
-    #     'investigador_id',
-    #     'proyecto_id',
-    #     string='Proyectos en equipo',
-    # )
-    # publicacion_ids = fields.Many2many(
-    #     'investigacion.publicacion',
-    #     'investigacion_publicacion_autor_rel',
-    #     'investigador_id',
-    #     'publicacion_id',
-    #     string='Publicaciones',
-    # )
+    proyecto_principal_ids = fields.One2many(
+        'investigacion.proyecto',
+        'investigador_principal_id',
+        string='Proyectos como investigador principal',
+    )
+    proyecto_equipo_ids = fields.Many2many(
+        'investigacion.proyecto',
+        'investigacion_proyecto_investigador_rel',
+        'investigador_id',
+        'proyecto_id',
+        string='Proyectos en equipo',
+    )
+    publicacion_ids = fields.Many2many(
+        'investigacion.publicacion',
+        'investigacion_publicacion_autor_rel',
+        'investigador_id',
+        'publicacion_id',
+        string='Publicaciones',
+    )
 
     _dni_unique = models.Constraint(
         'UNIQUE(dni)',
