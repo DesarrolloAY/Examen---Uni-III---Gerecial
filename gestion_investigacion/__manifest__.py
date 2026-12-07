@@ -14,6 +14,7 @@
         'security/ir.access.csv',
         'views/investigador_views.xml',
         'views/menus.xml',
+        'views/proyecto_views.xml',
     ],
     'installable': True,
     'application': True,

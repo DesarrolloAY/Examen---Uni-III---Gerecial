@@ -1,2 +1,3 @@
 id,name,model_id,group_id/id,operation,domain
 access_investigacion_investigador_user,investigacion.investigador.user,investigacion.investigador,base.group_user,crud,
+access_investigacion_proyecto_user,investigacion.proyecto.user,investigacion.proyecto,base.group_user,crud,
