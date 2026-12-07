@@ -1,16 +1,17 @@
 /** @odoo-module **/
-import { Component, onWillStart, useState } from "@odoo/owl";
+import { Component, onWillStart, proxy } from "@odoo/owl";
 import { registry } from "@web/core/registry";
 import { useService } from "@web/core/utils/hooks";
 
 export class InvestigacionDashboard extends Component {
     static template = "gestion_investigacion.Dashboard";
-    static props = ["*"];
 
     setup() {
+        this.load = this.load.bind(this);
+        this.openProyectos = this.openProyectos.bind(this);
         this.orm = useService("orm");
         this.action = useService("action");
-        this.state = useState({ loading: true, data: null, error: null });
+        this.state = proxy({ loading: true, data: null, error: null });
         onWillStart(async () => {
             await this.load();
         });
@@ -48,6 +49,17 @@ export class InvestigacionDashboard extends Component {
 
     formatMoney(value) {
         return "S/ " + Number(value || 0).toLocaleString("es-PE", { maximumFractionDigits: 0 });
+    }
+
+    resumenes() {
+        const d = this.state.data;
+        if (!d) {
+            return [];
+        }
+        return [
+            { titulo: "Resumen por categoría del concurso", filas: d.por_categoria || [] },
+            { titulo: "Resumen por línea de investigación", filas: d.por_linea || [] },
+        ];
     }
 
     openProyectos() {

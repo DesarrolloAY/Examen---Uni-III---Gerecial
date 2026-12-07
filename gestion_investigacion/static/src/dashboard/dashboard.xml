@@ -6,32 +6,32 @@
             <div class="o_inv_header">
                 <div>
                     <h2 class="m-0">Dashboard de Investigación — VRIN UAC</h2>
-                    <small class="text-muted" t-if="state.data">Datos al <t t-esc="state.data.fecha"/></small>
+                    <small class="text-muted" t-if="this.state.data">Datos al <t t-out="this.state.data.fecha"/></small>
                 </div>
                 <div class="o_inv_actions">
-                    <button class="btn btn-secondary me-2" t-on-click="load">
+                    <button class="btn btn-secondary me-2" t-on-click="this.load">
                         <i class="fa fa-refresh me-1"/>Actualizar
                     </button>
-                    <button class="btn btn-primary" t-on-click="openProyectos">
+                    <button class="btn btn-primary" t-on-click="this.openProyectos">
                         <i class="fa fa-folder-open me-1"/>Ver proyectos
                     </button>
                 </div>
             </div>
 
-            <div t-if="state.loading" class="o_inv_msg">Cargando indicadores…</div>
-            <div t-elif="state.error" class="alert alert-danger" t-esc="state.error"/>
+            <div t-if="this.state.loading" class="o_inv_msg">Cargando indicadores…</div>
+            <div t-elif="this.state.error" class="alert alert-danger" t-out="this.state.error"/>
 
-            <t t-elif="state.data">
+            <t t-elif="this.state.data">
                 <!-- ================= 8 KPIs ================= -->
                 <div class="o_inv_kpis">
-                    <t t-foreach="state.data.kpis" t-as="kpi" t-key="kpi.id">
+                    <t t-foreach="this.state.data.kpis" t-as="kpi" t-key="kpi.id">
                         <div t-attf-class="o_inv_kpi o_inv_kpi_#{kpi.color}">
-                            <div class="o_inv_kpi_title" t-esc="kpi.titulo"/>
+                            <div class="o_inv_kpi_title" t-out="kpi.titulo"/>
                             <div class="o_inv_kpi_value">
-                                <t t-esc="kpi.valor"/><span class="o_inv_kpi_suffix" t-esc="kpi.sufijo"/>
+                                <t t-out="kpi.valor"/><span class="o_inv_kpi_suffix" t-out="kpi.sufijo"/>
                             </div>
-                            <div class="o_inv_kpi_meta" t-esc="kpi.meta"/>
-                            <div class="o_inv_kpi_detail" t-esc="kpi.detalle"/>
+                            <div class="o_inv_kpi_meta" t-out="kpi.meta"/>
+                            <div class="o_inv_kpi_detail" t-out="kpi.detalle"/>
                         </div>
                     </t>
                 </div>
@@ -40,14 +40,14 @@
                     <!-- ============ Proyectos por estado ============ -->
                     <div class="o_inv_card">
                         <h5>Proyectos por estado</h5>
-                        <t t-foreach="state.data.por_estado" t-as="e" t-key="e.estado">
+                        <t t-foreach="this.state.data.por_estado" t-as="e" t-key="e.estado">
                             <div class="o_inv_row">
-                                <span class="o_inv_label" t-esc="e.label"/>
+                                <span class="o_inv_label" t-out="e.label"/>
                                 <div class="o_inv_track">
                                     <div class="o_inv_bar o_inv_bar_primary"
-                                         t-attf-style="width: #{countWidth(state.data.por_estado, e, 'total')}%"/>
+                                         t-attf-style="width: #{this.countWidth(this.state.data.por_estado, e, 'total')}%"/>
                                 </div>
-                                <strong class="o_inv_num" t-esc="e.total"/>
+                                <strong class="o_inv_num" t-out="e.total"/>
                             </div>
                         </t>
                     </div>
@@ -55,14 +55,14 @@
                     <!-- ============ Artículos por cuartil ============ -->
                     <div class="o_inv_card">
                         <h5>Artículos indexados por cuartil</h5>
-                        <t t-foreach="state.data.por_cuartil" t-as="q" t-key="q.cuartil">
+                        <t t-foreach="this.state.data.por_cuartil" t-as="q" t-key="q.cuartil">
                             <div class="o_inv_row">
-                                <span class="o_inv_label" t-esc="q.cuartil"/>
+                                <span class="o_inv_label" t-out="q.cuartil"/>
                                 <div class="o_inv_track">
                                     <div class="o_inv_bar o_inv_bar_success"
-                                         t-attf-style="width: #{countWidth(state.data.por_cuartil, q, 'total')}%"/>
+                                         t-attf-style="width: #{this.countWidth(this.state.data.por_cuartil, q, 'total')}%"/>
                                 </div>
-                                <strong class="o_inv_num" t-esc="q.total"/>
+                                <strong class="o_inv_num" t-out="q.total"/>
                             </div>
                         </t>
                     </div>
@@ -74,27 +74,27 @@
                             <span><i class="o_inv_dot o_inv_bar_primary"/> % Avance de hitos</span>
                             <span><i class="o_inv_dot o_inv_bar_warning"/> % Ejecución de gasto</span>
                         </div>
-                        <div t-if="!state.data.avance_vs_gasto.length" class="text-muted">
+                        <div t-if="!this.state.data.avance_vs_gasto.length" class="text-muted">
                             No hay proyectos en ejecución.
                         </div>
-                        <t t-foreach="state.data.avance_vs_gasto" t-as="p" t-key="p.id">
+                        <t t-foreach="this.state.data.avance_vs_gasto" t-as="p" t-key="p.id">
                             <div class="o_inv_pair">
                                 <div class="o_inv_pair_title">
-                                    <strong t-esc="p.codigo"/> · <span t-esc="p.name"/>
+                                    <strong t-out="p.codigo"/> · <span t-out="p.name"/>
                                 </div>
                                 <div class="o_inv_row">
                                     <div class="o_inv_track">
                                         <div class="o_inv_bar o_inv_bar_primary"
-                                             t-attf-style="width: #{barWidth(p.avance)}%"/>
+                                             t-attf-style="width: #{this.barWidth(p.avance)}%"/>
                                     </div>
-                                    <strong class="o_inv_num"><t t-esc="p.avance"/>%</strong>
+                                    <strong class="o_inv_num"><t t-out="p.avance"/>%</strong>
                                 </div>
                                 <div class="o_inv_row">
                                     <div class="o_inv_track">
                                         <div class="o_inv_bar o_inv_bar_warning"
-                                             t-attf-style="width: #{barWidth(p.gasto)}%"/>
+                                             t-attf-style="width: #{this.barWidth(p.gasto)}%"/>
                                     </div>
-                                    <strong class="o_inv_num"><t t-esc="p.gasto"/>%</strong>
+                                    <strong class="o_inv_num"><t t-out="p.gasto"/>%</strong>
                                 </div>
                             </div>
                         </t>
@@ -103,7 +103,7 @@
                     <!-- ============ Hitos vencidos ============ -->
                     <div class="o_inv_card o_inv_wide">
                         <h5>Hitos vencidos</h5>
-                        <div t-if="!state.data.hitos_vencidos.length" class="text-success">
+                        <div t-if="!this.state.data.hitos_vencidos.length" class="text-success">
                             <i class="fa fa-check-circle me-1"/>Sin hitos vencidos.
                         </div>
                         <table t-else="" class="table table-sm o_inv_table">
@@ -114,14 +114,14 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                <t t-foreach="state.data.hitos_vencidos" t-as="h" t-key="h.id">
+                                <t t-foreach="this.state.data.hitos_vencidos" t-as="h" t-key="h.id">
                                     <tr>
-                                        <td><strong t-esc="h.codigo"/> <span t-esc="h.proyecto"/></td>
-                                        <td t-esc="h.hito"/>
-                                        <td t-esc="h.investigador"/>
-                                        <td t-esc="h.fecha_planificada"/>
+                                        <td><strong t-out="h.codigo"/> <span t-out="h.proyecto"/></td>
+                                        <td t-out="h.hito"/>
+                                        <td t-out="h.investigador"/>
+                                        <td t-out="h.fecha_planificada"/>
                                         <td class="text-end">
-                                            <span class="badge text-bg-danger" t-esc="h.dias_atraso"/>
+                                            <span class="badge text-bg-danger" t-out="h.dias_atraso"/>
                                         </td>
                                     </tr>
                                 </t>
@@ -129,48 +129,35 @@
                         </table>
                     </div>
 
-                    <!-- ============ Resumen por categoría ============ -->
-                    <div class="o_inv_card o_inv_wide">
-                        <h5>Resumen por categoría del concurso</h5>
-                        <t t-call="gestion_investigacion.DashboardResumen">
-                            <t t-set="filas" t-value="state.data.por_categoria"/>
-                        </t>
-                    </div>
-
-                    <!-- ============ Resumen por línea ============ -->
-                    <div class="o_inv_card o_inv_wide">
-                        <h5>Resumen por línea de investigación</h5>
-                        <t t-call="gestion_investigacion.DashboardResumen">
-                            <t t-set="filas" t-value="state.data.por_linea"/>
-                        </t>
-                    </div>
+                    <t t-foreach="this.resumenes()" t-as="r" t-key="r.titulo">
+                        <div class="o_inv_card o_inv_wide">
+                            <h5 t-out="r.titulo"/>
+                            <table class="table table-sm o_inv_table">
+                                <thead>
+                                    <tr>
+                                        <th>Grupo</th><th class="text-end">Proyectos</th>
+                                        <th class="text-end">Presupuesto</th><th class="text-end">Gasto</th>
+                                        <th class="text-end">Avance prom.</th><th class="text-end">Publicaciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-foreach="r.filas" t-as="f" t-key="f.clave">
+                                        <tr>
+                                            <td t-out="f.label"/>
+                                            <td class="text-end" t-out="f.proyectos"/>
+                                            <td class="text-end" t-out="this.formatMoney(f.presupuesto)"/>
+                                            <td class="text-end" t-out="this.formatMoney(f.gasto)"/>
+                                            <td class="text-end"><t t-out="f.avance"/>%</td>
+                                            <td class="text-end" t-out="f.publicaciones"/>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                        </div>
+                    </t>
                 </div>
             </t>
         </div>
-    </t>
-
-    <t t-name="gestion_investigacion.DashboardResumen">
-        <table class="table table-sm o_inv_table">
-            <thead>
-                <tr>
-                    <th>Grupo</th><th class="text-end">Proyectos</th>
-                    <th class="text-end">Presupuesto</th><th class="text-end">Gasto</th>
-                    <th class="text-end">Avance prom.</th><th class="text-end">Publicaciones</th>
-                </tr>
-            </thead>
-            <tbody>
-                <t t-foreach="filas" t-as="f" t-key="f.clave">
-                    <tr>
-                        <td t-esc="f.label"/>
-                        <td class="text-end" t-esc="f.proyectos"/>
-                        <td class="text-end" t-esc="formatMoney(f.presupuesto)"/>
-                        <td class="text-end" t-esc="formatMoney(f.gasto)"/>
-                        <td class="text-end"><t t-esc="f.avance"/>%</td>
-                        <td class="text-end" t-esc="f.publicaciones"/>
-                    </tr>
-                </t>
-            </tbody>
-        </table>
     </t>
 
 </templates>
